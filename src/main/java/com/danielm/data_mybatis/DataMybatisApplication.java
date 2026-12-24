@@ -23,23 +23,17 @@ public class DataMybatisApplication {
             // ### Create a USER ###
 
             User user1 = new User("user1", "Alex", "Algo");
-            try {
-                userMapper.insertUser(user1);
-            } catch (DuplicateKeyException e) {
-                System.out.println("Username already exists!");
-                throw new Exception(e);
-            }
+            userMapper.insertUser(user1);
 
             // If userDetails are provided
             UserDetails userDetails1 = new UserDetails();
-            userDetails1.setUserId(user1.getId());
+            userDetails1.setUsername(user1.getUsername());
             userDetails1.setEmail("alex@email.com");
             user1.setUserDetails(userDetails1);
             userMapper.insertUserDetails(userDetails1);
 
-            System.out.println(user1);
+            // Display user
             System.out.println("Users inserted: ".concat(user1.toString()));
-
             user1 = userMapper.getUserFullByUserName("user1");
             System.out.println("User's first name: " + user1.getFirstName());
             System.out.println("User's phone: " + user1.getUserDetails().getPhone());

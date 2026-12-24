@@ -8,12 +8,12 @@ import lombok.ToString;
 @NoArgsConstructor
 @ToString
 public class UserDetails {
-    private Long id;
-    private Long userId;
+    private String username;
     private String phone;
     private String email;
 
-    public UserDetails(String phone, String email) {
+    public UserDetails(String username, String phone, String email) {
+        this.username = username;
         this.phone = phone;
         this.email = email;
     }

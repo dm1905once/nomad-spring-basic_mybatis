@@ -11,23 +11,21 @@ set default_storage_engine = InnoDB ;
 
 CREATE TABLE users
 (
-    id          BIGINT AUTO_INCREMENT,
-    username    VARCHAR(16) NOT NULL UNIQUE,
+    username    VARCHAR(16),
     first_name  VARCHAR(20),
     last_name   VARCHAR(20),
-    PRIMARY KEY (id)
+    PRIMARY KEY (username)
 );
 
 # 1-1
 CREATE TABLE user_details
 (
-    id          BIGINT AUTO_INCREMENT,
-    user_id     BIGINT NOT NULL UNIQUE,
+    username    VARCHAR(16),
     phone       VARCHAR(16),
     email       VARCHAR(40) NOT NULL,
-    PRIMARY KEY (id),
+    PRIMARY KEY (username),
     CONSTRAINT fk_user_details
-        FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+        FOREIGN KEY (username) REFERENCES users (username) ON DELETE CASCADE
 );
 
 # 1-Many

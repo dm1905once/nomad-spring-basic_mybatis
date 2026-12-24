@@ -6,8 +6,8 @@ import lombok.ToString;
 
 @Data
 @NoArgsConstructor
+//@ToString(exclude = "userDetails")
 public class User {
-    private Long id;
     private String username;
     private String firstName;
     private String lastName;
